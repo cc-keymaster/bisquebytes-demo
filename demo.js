@@ -122,29 +122,8 @@
     });
     return '<svg class="qr" viewBox="-1 -1 15 15" aria-hidden="true" fill="#1f1550">' + out + '</svg>';
   }
-  function imgs(list, x, y, s, gap, cols) {
-    return list.map(function (id, i) {
-      var px = x + (i % cols) * (s + gap), py = y + Math.floor(i / cols) * (s + gap);
-      return '<rect x="' + px + '" y="' + py + '" width="' + s + '" height="' + s + '" rx="3" fill="#fff" stroke="#e2dbd0"/><image href="img/' + id + '.jpg" x="' + (px + 2) + '" y="' + (py + 2) + '" width="' + (s - 4) + '" height="' + (s - 4) + '"/>';
-    }).join('');
-  }
-  var ART = {
-    website: function () {
-      return '<svg viewBox="0 0 220 150"><rect x="26" y="8" width="168" height="112" rx="8" fill="#120838"/><rect x="33" y="15" width="154" height="98" rx="2" fill="#fff"/><rect x="33" y="15" width="154" height="46" fill="' + S.color + '"/><rect x="43" y="24" width="62" height="7" rx="2" fill="#fff"/><rect x="43" y="36" width="44" height="4" rx="2" fill="#fff" opacity=".65"/><rect x="43" y="46" width="34" height="9" rx="2" fill="#ecdb92"/>' + imgs([453, 459, 438, 465], 41, 68, 32, 4, 4) + '<path d="M8 120h204l-9 13a6 6 0 0 1-5 3H22a6 6 0 0 1-5-3z" fill="#cfc8e6"/><rect x="90" y="120" width="40" height="5" rx="2" fill="#a79dcd"/></svg>';
-    },
-    kasse: function () {
-      return '<svg viewBox="0 0 220 150"><path d="M72 4h70v34H72z" fill="#fff" stroke="#e2dbd0"/><path d="M80 12h34M80 19h50M80 26h42" stroke="#8c85a8" stroke-width="2.5"/><rect x="18" y="26" width="184" height="98" rx="10" fill="#120838"/><rect x="26" y="34" width="168" height="82" rx="3" fill="#fbf9f5"/>' + imgs([538, 518, 459, 451, 438, 453], 31, 38, 34, 4, 3) + '<rect x="148" y="38" width="42" height="74" rx="2" fill="#fff" stroke="#e2dbd0"/><path d="M153 47h26M153 55h32M153 63h22" stroke="#8c85a8" stroke-width="2.5"/><rect x="153" y="95" width="32" height="12" rx="2" fill="#22106a"/><path d="M78 124h64l10 18H68z" fill="#cfc8e6"/></svg>';
-    },
-    app: function () {
-      return '<svg viewBox="0 0 220 150"><rect x="72" y="2" width="76" height="146" rx="13" fill="#120838"/><rect x="78" y="9" width="64" height="132" rx="7" fill="#fbf9f5"/><rect x="78" y="9" width="64" height="20" rx="7" fill="' + S.color + '"/><rect x="85" y="17" width="34" height="4" rx="2" fill="#fff"/><image href="img/453.jpg" x="87" y="34" width="46" height="46"/><g transform="translate(94 84) scale(2.3)">' + qr(5).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g><rect x="85" y="121" width="50" height="13" rx="3" fill="#ecdb92"/><path d="M104 127l4 4 8-8" fill="none" stroke="#22106a" stroke-width="2.4"/></svg>';
-    },
-    zahlungen: function () {
-      return '<svg viewBox="0 0 220 150"><g transform="rotate(-14 62 92)"><rect x="14" y="62" width="104" height="66" rx="8" fill="url(#bbGold)"/><rect x="26" y="78" width="18" height="14" rx="3" fill="#80601f" opacity=".7"/><path d="M26 106h58M26 115h34" stroke="#80601f" stroke-width="4" opacity=".7"/></g><rect x="104" y="8" width="76" height="136" rx="11" fill="#120838"/><rect x="111" y="17" width="62" height="50" rx="3" fill="#fbf9f5"/><path d="M130 42a16 16 0 0 1 24 0M135 48a9 9 0 0 1 14 0M123 35a26 26 0 0 1 38 0" fill="none" stroke="#22106a" stroke-width="3.4" stroke-linecap="round"/><circle cx="142" cy="55" r="3" fill="#22106a"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<rect x="' + (114 + (i % 3) * 20) + '" y="' + (76 + Math.floor(i / 3) * 15) + '" width="16" height="10" rx="2" fill="#4c3c96"/>'; }).join('') + '<rect x="114" y="124" width="56" height="11" rx="2" fill="#2a7a4c"/></svg>';
-    },
-    kataloge: function () {
-      return '<svg viewBox="0 0 220 150"><path d="M110 24C86 8 46 8 14 18v112c32-10 72-10 96 6 24-16 64-16 96-6V18c-32-10-72-10-96 6z" fill="#120838"/><path d="M107 28C86 15 52 15 22 23v97c30-7 64-6 85 7zM113 28c21-13 55-13 85-5v97c-30-7-64-6-85 7z" fill="#fff"/>' + imgs([475, 460, 537, 532], 30, 28, 34, 4, 2) + imgs([533, 476, 464, 541], 120, 28, 34, 4, 2) + '</svg>';
-    }
-  };
+  // device photos with our own screens placed on them, one set per language
+  var PHOTO = { website: 'web', kasse: 'till', app: 'app', zahlungen: 'pay', kataloge: 'book' };
   var PARTS = [
     ['kasse', 'Sunmi Kasse', 'Sunmi till', 'Kasse, Scanner und Drucker in einem Gerät', 'Till, scanner and printer in one device'],
     ['app', 'Ihre App', 'Your app', 'In Ihrem Namen, für Gäste und Team', 'In your name, for guests and team'],
@@ -161,7 +140,7 @@
       '<div class="ring"><svg class="orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="36" ry="35" fill="none" stroke="url(#bbGold)" stroke-width="1.6" vector-effect="non-scaling-stroke" pathLength="100"/></svg>' +
       '<div class="hub">' + mark + '<b>' + esc(S.name || t('Ihr Studio', 'Your studio')) + '</b></div>' +
       PARTS.map(function (p, i) {
-        return '<a class="node n' + i + '" href="#' + p[0] + '">' + ART[p[0]]() + '<strong>' + t(p[1], p[2]) + '</strong><span>' + t(p[3], p[4]) + '</span></a>';
+        return '<a class="node n' + i + '" href="#' + p[0] + '">' + '<img src="img/d-' + PHOTO[p[0]] + '-' + lang + '.jpg" alt="" width="720" height="600">' + '<strong>' + t(p[1], p[2]) + '</strong><span>' + t(p[3], p[4]) + '</span></a>';
       }).join('') + '</div><p class="center"><a class="cta" href="#' + (TOUR[tourAt()] || TOUR[0])[0] + '" data-a="tour">' + t('Rundgang starten', 'Start the tour') + '</a></p></div></section>';
   };
 

@@ -9,3 +9,6 @@ Static files, no build step. Everything lives in memory: nothing is stored, sent
 - `demo.css`: design. Raise `?v=` in `index.html` when a file changes.
 
 Preview: `python3 -m http.server 8766 --bind 127.0.0.1`
+
+## Photos on the start page
+`img/d-*.jpg` (one set per language) are photos with our own demo screens placed on them. Till: own photo of a Sunmi V3 Mix. The others are CC0: phone and notebook from StockSnap (X61BLU7P3E, YYJBMNVN6Q), laptop and card terminal from Wikimedia Commons ("Laptop and coffee on a desk.jpg", "Card Payment (176811287).jpeg").
